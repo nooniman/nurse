@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Nursing Guide Manual on Inflammatory Disorders</title>
+    <style>
+/* Add this at the top of your style section */
+@page {
+    size: A4;
+    margin: 0.75in 0.75in 1in 0.75in;
+    counter-increment: page;
+}
+
+/* Create special counter for content pages */
+body {
+    counter-reset: contentPage;
+}
+
+/* Style page numbers for content sections */
+@page content {
+    @bottom-center {
+        content: counter(contentPage);
+        font-family: "Times New Roman", Times, serif;
+        font-size: 11pt;
+    }
+}
+
+/* Apply content page style to each section and increment counter */
+#crohns {
+    page: content;
+    counter-reset: contentPage 1;
+}
+
+#colitis {
+    page: content;
+    counter-increment: contentPage;
+}
+
+#appendicitis {
+    page: content;
+    counter-increment: contentPage;
+}
+
+#peritonitis {
+    page: content;
+    counter-increment: contentPage;
+}
+
+#pancreatitis {
+    page: content;
+    counter-increment: contentPage;
+}
+
+#cholecystitis {
+    page: content;
+    counter-increment: contentPage;
+}
+
+#cystitis {
+    page: content;
+    counter-increment: contentPage;
+}
+
+#urolithiasis {
+    page: content;
+    counter-increment: contentPage;
+}
+
+#summary {
+    page: content;
+    counter-increment: contentPage;
+}
+
+#references {
+    page: content;
+    counter-increment: contentPage;
+}
+
+/* Hide page numbers for intro pages */
+.cover-page, .toc, .introduction {
+    page: auto; /* Use default page style without numbers */
+}
+</style>
+    <style>
+/* ======= CONSOLIDATED STYLES ======= */
+/* Basic page settings */
+@page {
+    size: A4;
+    margin: 0.75in 0.75in 1in 0.75in;
+    /* Completely disable ALL built-in page numbering */
+    @bottom-center { content: none !important; }
+}
+
+:root {
+    --primary: #4285F4;
+    --secondary: #34A853;
+    --accent: #EA4335;
+    --light: #F8F9FA;
+    --dark: #202124;
+    --gray: #5F6368;
+    --warning: #FFA000;
+    --clinical: #9C27B0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    line-height: 1.5;
+    color: var(--dark);
+    background-color: white;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0;
+    text-align: justify;
+    font-size: 11pt;
+}
+
+/* Section layout */
+.content-section {
+    break-before: page;
+    page-break-before: always;
+    padding: 0.1in 0;
+}
+
+/* Special case for peritonitis - fix empty page issue */
+#peritonitis {
+    break-before: auto;
+    page-break-before: auto;
+}
+
+/* Navigation & screen-only elements */
+.screen-only {
+    background-color: var(--light);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.manual-container {
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+header h1 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+
+.navigation {
+    background-color: #f1f1f1;
+    padding: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+
+.nav-button {
+    cursor: pointer;
+    padding: 6px 10px;
+    transition: 0.3s;
+    font-size: 13px;
+    background-color: #e0e0e0;
+    border: none;
+    border-radius: 4px;
+}
+
+.nav-button:hover {
+    background-color: #d0d0d0;
+}
+
+.nav-button.active {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* Cover Page */
+.cover-page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    break-after: page;
+    page-break-after: always;
+}
+
+.cover-page h1 {
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.cover-page h2 {
+    font-size: 20px;
+    margin-bottom: 40px;
+    font-weight: normal;
+}
+
+.cover-details {
+    margin-top: 60px;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Table of Contents */
+.toc {
+    break-after: page;
+    page-break-after: always;
+    padding: 0.5in 0;
+}
+
+.toc h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 8px;
+}
+
+.toc-item {
+    display: flex;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.toc-text {
+    flex: 1;
+}
+
+.toc-dots {
+    flex: 0 0 30px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.toc-page {
+    flex: 0 0 30px;
+    text-align: right;
+}
+
+/* Introduction */
+.introduction {
+    break-after: page;
+    page-break-after: always;
+    padding: 0.3in 0;
+}
+
+.introduction h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    text-align: center;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 8px;
+}
+
+.introduction h3 {
+    margin-top: 14px;
+    margin-bottom: 8px;
+    color: var(--secondary);
+}
+
+.introduction p {
+    margin-bottom: 5px;
+}
+
+.introduction ul {
+    margin-bottom: 5px;
+}
+
+/* Content Styling */
+.content-container {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.content-container h3 {
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+.content-container p,
+.content-container ul,
+.content-container table {
+    margin-bottom: 12px;
+}
+
+.no-page-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 18px;
+    margin-bottom: 15px;
+    padding-bottom: 6px;
+    text-transform: uppercase;
+}
+
+h3 {
+    color: var(--secondary);
+    font-size: 15px;
+    margin-top: 18px;
+    margin-bottom: 10px;
+}
+
+h4 {
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    color: var(--dark);
+}
+
+ul, ol {
+    padding-left: 18px;
+    margin-bottom: 8px;
+    font-size: 11pt;
+}
+
+li {
+    margin-bottom: 2px;
+}
+
+p {
+    margin-bottom: 6px;
+    font-size: 11pt;
+}
+
+/* Disorder Header and Diagram */
+.disorder-header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    gap: 15px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.disorder-title {
+    flex: 2;
+    min-width: 200px;
+}
+
+.disorder-diagram {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #4285F4;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    background-color: white;
+    padding: 8px;
+    transition: all 0.2s ease-in-out;
+}
+
+.disorder-diagram img {
+    border-radius: 8px;
+}
+
+/* Tables */
+table {
+    border-radius: 8px;
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #ddd;
+    width: 100%;
+    margin: 10px 0 15px 0;
+    table-layout: fixed;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 5px 8px;
+    text-align: left;
+    vertical-align: top;
+    word-wrap: break-word;
+}
+
+th {
+    background-color: #f1f1f1;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.drug-table {
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border: 1px solid #c0d6e4;
+}
+
+.drug-table th, .drug-table td {
+    font-size: 9pt;
+    padding: 4px 6px;
+}
+
+.drug-table th:nth-child(1), 
+.drug-table td:nth-child(1) {
+    width: 20%;
+}
+
+.drug-table th:nth-child(2), 
+.drug-table td:nth-child(2) {
+    width: 20%;
+}
+
+.drug-table th:nth-child(3), 
+.drug-table td:nth-child(3) {
+    width: 25%;
+}
+
+.drug-table th:nth-child(4), 
+.drug-table td:nth-child(4) {
+    width: 35%;
+}
+
+table th:first-child {
+    border-top-left-radius: 8px;
+}
+
+table th:last-child {
+    border-top-right-radius: 8px;
+}
+
+table tr:last-child td:first-child {
+    border-bottom-left-radius: 8px;
+}
+
+table tr:last-child td:last-child {
+    border-bottom-right-radius: 8px;
+}
+
+/* Pathophysiology Flow */
+.pathophysiology-flow {
+    width: 100%;
+    height: auto;
+    min-height: 150px;
+    max-height: 350px;
+    margin: 15px 0 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.pathophysiology-flow img {
+    max-width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+}
+
+/* Special Boxes */
+.warning-box, .clinical-box {
+    padding: 8px 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.warning-box {
+    background-color: rgba(255, 160, 0, 0.1);
+    border-left: 4px solid var(--warning);
+}
+
+.clinical-box {
+    background-color: rgba(156, 39, 176, 0.1);
+    border-left: 4px solid var(--clinical);
+}
+
+/* Nursing Interventions */
+.intervention-item {
+    margin-bottom: 8px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.intervention-action {
+    font-weight: bold;
+}
+
+.intervention-rationale {
+    margin-left: 15px;
+    font-style: italic;
+    font-size: 10pt;
+}
+
+/* Patient Education */
+.patient-ed {
+    background-color: rgba(52, 168, 83, 0.1);
+    padding: 8px 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    border-left: 4px solid var(--secondary);
+}
+
+.patient-ed-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--secondary);
+}
+
+/* Case Studies */
+.case-study {
+    background-color: rgba(66, 133, 244, 0.1);
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    border-left: 4px solid var(--primary);
+}
+
+.case-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--primary);
+}
+
+.discussion-points {
+    margin-top: 8px;
+}
+
+/* Nursing Diagnoses */
+.nursing-dx {
+    margin: 8px 0;
+    padding-left: 15px;
+}
+
+.nursing-dx p {
+    margin-bottom: 4px;
+    font-style: italic;
+}
+
+/* References */
+.reference-item {
+    margin-bottom: 10px;
+    padding-left: 25px;
+    text-indent: -25px;
+    font-size: 10pt;
+}
+
+/* Custom page numbers */
+.manual-page-number {
+    display: none;
+}
+
+/* Print-specific styles */
+@media print {
+    /* Clean up spacing */
+    .content-section {
+        padding: 0.1in 0 0.2in 0;
+        position: relative;
+    }
+    
+    .no-page-break {
+        margin-bottom: 10px;
+    }
+    
+    /* Image sizing */
+    .pathophysiology-flow img, .disorder-diagram img {
+        max-height: 280px;
+    }
+    
+    /* Diagram styling */
+    .disorder-diagram {
+        border-radius: 8px;
+        border: 1.5px solid #4285F4;
+        padding: 6px;
+        margin-bottom: 8px;
+    }
+    
+    .disorder-diagram img {
+        border-radius: 6px;
+    }
+    
+    /* Table styling */
+    table {
+        border-radius: 6px;
+    }
+    
+    /* Page numbers */
+    .manual-page-number {
+        display: block;
+        position: absolute;
+        bottom: -0.75in;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-size: 11pt;
+        z-index: 100;
+    }
+    
+    /* Other print optimizations */
+    h3, h4 {
+        margin-top: 12px;
+        margin-bottom: 6px;
+    }
+    
+    p, ul, ol {
+        margin-bottom: 3px;
+    }
+    
+    h2, h3, h4 {
+        page-break-after: avoid;
+        break-after: avoid;
+    }
+    
+    /* Fix for appendicitis-peritonitis page break issue */
+    #appendicitis .patient-ed {
+        margin-bottom: 0;
+        padding-bottom: 5px;
+    }
+    
+    /* Hide screen-only elements when printing */
+    .screen-only, .navigation {
+        display: none !important;
+    }
+    
+    /* Hide custom page numbers on non-content pages */
+    body > *:not(.content-section) .manual-page-number,
+    .cover-page .manual-page-number,
+    .toc .manual-page-number,
+    .introduction .manual-page-number {
+        display: none !important;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="manual-container">
+        <!-- Navigation - Screen Only -->
+        <div class="screen-only">
+            <header>
+                <h1>Comprehensive Nursing Guide Manual on Inflammatory Disorders</h1>
+            </header>
+            
+            <div class="navigation">
+                <button class="nav-button" onclick="scrollToSection('cover')">Cover</button>
+                <button class="nav-button" onclick="scrollToSection('toc')">Table of Contents</button>
+                <button class="nav-button" onclick="scrollToSection('intro')">Introduction</button>
+                <button class="nav-button" onclick="scrollToSection('crohns')">Crohn's Disease</button>
+                <button class="nav-button" onclick="scrollToSection('colitis')">Ulcerative Colitis</button>
+                <button class="nav-button" onclick="scrollToSection('appendicitis')">Appendicitis</button>
+                <button class="nav-button" onclick="scrollToSection('peritonitis')">Peritonitis</button>
+                <button class="nav-button" onclick="scrollToSection('pancreatitis')">Pancreatitis</button>
+                <button class="nav-button" onclick="scrollToSection('cholecystitis')">Cholecystitis</button>
+                <button class="nav-button" onclick="scrollToSection('cystitis')">Cystitis</button>
+                <button class="nav-button" onclick="scrollToSection('urolithiasis')">Urolithiasis</button>
+                <button class="nav-button" onclick="scrollToSection('summary')">Summary</button>
+                <button class="nav-button" onclick="scrollToSection('references')">References</button>
+                <button class="nav-button" style="margin-left: auto" onclick="window.print()">Print Manual</button>
+            </div>
+        </div>
+        
+        <!-- Cover Page -->
+        <div id="cover" class="cover-page">
+            <h1>COMPREHENSIVE NURSING GUIDE MANUAL ON SELECT INFLAMMATORY DISORDERS</h1>
+            <h2>A Reference Guide for Nursing Practice</h2>
+            
+            <div class="cover-details">
+                <p>Medical-Surgical Nursing</p>
+                <p>NCM 112</p>
+                <p>BSN-3</p>
+                <p><br></p>
+                <p><b>Prepared by:</b></p>
+                <p><br></p>
+                <p>Trasmonte, Ajmal U.</p>
+                <p>Muhadalam, Sherimae T.</p>
+                <p>Ong, Nadzla A.</p>
+                <p><br></p>
+                <p>May 30, 2025</p>
+                <p><br></p>
+                <p><b>Submitted to:</b>
+                <br>Jennifer S. Sentino, RN, MAN
+                <br>Instructor</p>
+            </div>
+        </div>
+        
+        <!-- Table of Contents -->
+        <div id="toc" class="toc">
+            <h2>TABLE OF CONTENTS</h2>
+            
+            <div class="toc-item">
+    <div class="toc-text">Introduction</div>
+    <div class="toc-dots">...</div>
+    <div class="toc-page">i</div>
+</div>
+
+<div class="toc-item">
+    <div class="toc-text">CROHN'S DISEASE</div>
+    <div class="toc-dots">...</div>
+    <div class="toc-page">1</div>
+</div>
+
+<div class="toc-item">
+    <div class="toc-text">ULCERATIVE COLITIS</div>
+    <div class="toc-dots">...</div>
+    <div class="toc-page">5</div>
+</div>
+
+<div class="toc-item">
+    <div class="toc-text">APPENDICITIS</div>
+    <div class="toc-dots">...</div>
+    <div class="toc-page">9</div>
+</div>
+
+<div class="toc-item">
+    <div class="toc-text">PERITONITIS</div>
+    <div class="toc-dots">...</div>
+    <div class="toc-page">14</div>
+</div>
+
+<div class="toc-item">
+    <div class="toc-text">PANCREATITIS</div>
+    <div class="toc-dots">...</div>
+    <div class="toc-page">19</div>
+</div>
+
+<div class="toc-item">
+    <div class="toc-text">CHOLECYSTITIS</div>
+    <div class="toc-dots">...</div>
+    <div class="toc-page">24</div>
+</div>
+
+<div class="toc-item">
+    <div class="toc-text">CYSTITIS</div>
+    <div class="toc-dots">...</div>
+    <div class="toc-page">29</div>
+</div>
+
+<div class="toc-item">
+    <div class="toc-text">UROLITHIASIS</div>
+    <div class="toc-dots">...</div>
+    <div class="toc-page">34</div>
+</div>
+
+<div class="toc-item">
+    <div class="toc-text">SUMMARY AND CONCLUSION</div>
+    <div class="toc-dots">...</div>
+    <div class="toc-page">39</div>
+</div>
+
+<div class="toc-item">
+    <div class="toc-text">REFERENCES</div>
+    <div class="toc-dots">...</div>
+    <div class="toc-page">40</div>
+</div>
+        </div>
+        
+        <!-- Introduction -->
+        <div id="intro" class="introduction">
+            <h2>INTRODUCTION</h2>
+            
+            <p>Inflammatory disorders represent a significant challenge in healthcare, requiring specialized nursing knowledge and skills for optimal patient outcomes. This comprehensive manual has been created to serve as a reliable reference guide for nursing students and practitioners in understanding the pathophysiology, assessment, and management of common inflammatory disorders.</p>
+            
+            <h3>Purpose and Significance</h3>
+            <p>The purpose of this manual is to provide accurate, concise, and student-friendly information on selected infectious and inflammatory disorders that nurses commonly encounter in clinical practice. By consolidating evidence-based information into a single resource, this manual aims to enhance nursing care delivery through improved understanding of these conditions and their appropriate management strategies.</p>
+            
+            <p>Inflammatory disorders affect millions worldwide and contribute significantly to healthcare costs and patient morbidity. Nurses play a crucial role in the identification, management, and prevention of complications associated with these conditions.</p>
+            
+            <h3>Scope and Limitations</h3>
+            <p>This manual covers eight common inflammatory disorders: Crohn's disease, ulcerative colitis, appendicitis, peritonitis, pancreatitis, cholecystitis, cystitis, and urolithiasis. For each disorder, the manual provides information on definition, etiology, pathophysiology, signs and symptoms, diagnostic tests, medical and surgical management, pharmacologic management, and nursing management.</p>
+            
+            <p>The content is presented in a structured format designed to facilitate quick reference and application in clinical settings. While this manual provides detailed information on nursing management of these disorders, it should not replace clinical judgment or institutional protocols.</p>
+            
+            <h3>How to Use This Manual</h3>
+            <p>This manual is organized to facilitate both comprehensive study and quick reference. Each disorder section follows a consistent format that addresses pathophysiology, clinical presentation, and nursing management considerations.</p>
+            
+            <p>For optimal use:</p>
+            <ul>
+                <li>Review the pathophysiology to understand the underlying mechanisms of the disorder</li>
+                <li>Study the clinical manifestations to improve assessment skills and recognition of key symptoms</li>
+                <li>Review the nursing considerations to develop appropriate care plans for patients</li>
+                <li>Reference the assessment tools and documentation guidelines to enhance clinical practice</li>
+            </ul>
+            
+            <p>This manual serves as both a learning tool for nursing students and a reference guide for practicing nurses.</p>
+        </div>
+        
+        <!-- Crohn's Disease - Remains unchanged from original -->
+        <div id="crohns" class="content-section">
+            <div class="disorder-header">
+                <div class="disorder-title">
+                    <h2>CROHN'S DISEASE</h2>
+                </div>
+                <div class="disorder-diagram">
+                    <img src="crohns-disease-diagram.png" alt="Diagram of GI tract showing transmural inflammation and skip lesions">
+                </div>
+            </div>
+            
+            <div class="content-container">
+                <div class="no-page-break">
+                    <h3>Definition and Etiology</h3>
+                    <p>Crohn's disease is a chronic inflammatory bowel disease characterized by transmural inflammation that can affect any part of the gastrointestinal tract from mouth to anus, with the terminal ileum and colon being the most commonly affected sites. Unlike ulcerative colitis, Crohn's disease presents with skip lesions, where areas of inflammation are interspersed with healthy tissue.</p>
+                    
+                    <p><strong>Etiology:</strong> Genetic predisposition (NOD2/CARD15 gene mutations), environmental triggers (smoking, diet), dysregulated immune response to intestinal microbiota, altered intestinal barrier function, and possible infectious triggers.</p>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Pathophysiology</h3>
+                    <p>Crohn's disease involves complex interactions between genetic, environmental, and immunological factors that lead to chronic intestinal inflammation. The transmural nature of inflammation leads to complications including strictures, fistulas, and abscesses.</p>
+                    
+                    <div class="pathophysiology-flow">
+                        <img src="crohns-disease-flowchart.png" alt="Flowchart: Genetic predisposition + Environmental triggers → Altered intestinal permeability → Excessive immune response → Inflammatory cytokines → Transmural inflammation → Complications">
+                    </div>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Signs and Symptoms</h3>
+                    <table>
+                        <tr>
+                            <th>System</th>
+                            <th>Clinical Manifestations</th>
+                        </tr>
+                        <tr>
+                            <td>GI</td>
+                            <td>
+                                • Chronic diarrhea (may be bloody)<br>
+                                • Abdominal pain (often RLQ)<br>
+                                • Weight loss and malnutrition<br>
+                                • Perianal disease (fistulas, abscesses)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Extraintestinal</td>
+                            <td>
+                                • Arthralgia/arthritis<br>
+                                • Erythema nodosum, pyoderma gangrenosum<br>
+                                • Episcleritis, uveitis<br>
+                                • Primary sclerosing cholangitis
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Diagnostic Tests and Procedures</h3>
+                    <ul>
+                        <li><strong>Laboratory:</strong> CBC (anemia, leukocytosis), ESR/CRP, albumin, fecal calprotectin, stool studies</li>
+                        <li><strong>Endoscopy:</strong> Colonoscopy with ileoscopy (cobblestone appearance, skip lesions)</li>
+                        <li><strong>Imaging:</strong> CT/MR enterography, abdominal X-ray if obstruction suspected</li>
+                        <li><strong>Histopathology:</strong> Non-caseating granulomas, transmural inflammation</li>
+                    </ul>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Medical and Surgical Management</h3>
+                    <p><strong>Medical:</strong> Anti-inflammatory agents, immunomodulators, biologics, nutritional support</p>
+                    <p><strong>Surgical:</strong> Strictureplasty, bowel resection, fistula repair, abscess drainage</p>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Pharmacologic Management</h3>
+                    <table class="drug-table">
+                        <tr>
+                            <th>Drug Class</th>
+                            <th>Action</th>
+                            <th>Side Effects</th>
+                            <th>Nursing Responsibilities</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Aminosalicylates</strong></td>
+                            <td>Anti-inflammatory action in intestinal mucosa</td>
+                            <td>Headache, nausea, hypersensitivity</td>
+                            <td>Monitor for allergic reactions; take with food</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Corticosteroids</strong></td>
+                            <td>Suppress inflammation</td>
+                            <td>Mood changes, hyperglycemia, osteoporosis</td>
+                            <td>Monitor glucose; morning administration; taper gradually</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Biologics</strong></td>
+                            <td>Target specific inflammatory pathways</td>
+                            <td>Infection risk, infusion reactions</td>
+                            <td>Screen for TB; monitor for infections; infusion protocols</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Nursing Care Plan</h3>
+                    <h4>Assessment</h4>
+                    <ul>
+                        <li>Bowel pattern (frequency, consistency, blood)</li>
+                        <li>Pain assessment (location, severity, triggers)</li>
+                        <li>Nutritional status and weight changes</li>
+                        <li>Extraintestinal manifestations</li>
+                    </ul>
+                    
+                    <h4>Nursing Diagnoses</h4>
+                    <div class="nursing-dx">
+                        <p>1. Diarrhea related to inflammatory process</p>
+                        <p>2. Acute pain related to inflammation</p>
+                        <p>3. Imbalanced nutrition: less than body requirements</p>
+                    </div>
+                </div>
+                
+                <div class="no-page-break">
+                    <h4>Nursing Interventions with Rationale</h4>
+                    <div class="interventions">
+                        <div class="intervention-item">
+                            <div class="intervention-action">1. Administer medications as scheduled and monitor effects.</div>
+                            <div class="intervention-rationale">Ensures therapeutic outcomes and early identification of side effects.</div>
+                        </div>
+                        <div class="intervention-item">
+                            <div class="intervention-action">2. Implement nutritional support strategies.</div>
+                            <div class="intervention-rationale">Addresses malnutrition and promotes healing.</div>
+                        </div>
+                        <div class="intervention-item">
+                            <div class="intervention-action">3. Provide perianal skin care for frequent diarrhea.</div>
+                            <div class="intervention-rationale">Prevents skin breakdown and infection.</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Health Education</h3>
+                    <ul>
+                        <li>Medication adherence importance</li>
+                        <li>Identifying and avoiding dietary triggers</li>
+                        <li>Signs of complications requiring medical attention</li>
+                        <li>Stress management techniques</li>
+                        <li>Smoking cessation resources</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <p><strong>Warning:</strong> Monitor for severe abdominal pain, persistent vomiting, high fever, or significant bleeding.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Ulcerative Colitis -->
+        <div id="colitis" class="content-section">
+            <div class="disorder-header">
+                <div class="disorder-title">
+                    <h2>ULCERATIVE COLITIS</h2>
+                </div>
+                <div class="disorder-diagram">
+                    <img src="ulcerative-colitis-diagram.jpg" alt="Diagram of large intestine showing continuous inflammation from rectum proximally">
+                </div>
+            </div>
+            
+            <div class="content-container">
+                <div class="no-page-break">
+                    <h3>Definition and Etiology</h3>
+                    <p>Ulcerative colitis (UC) is a chronic inflammatory bowel disease characterized by continuous inflammation of the colonic mucosa, beginning in the rectum and potentially extending proximally to involve part or all of the colon. Unlike Crohn's disease, UC affects only the colon and rectum, with inflammation limited to the mucosa and submucosa.</p>
+                    
+                    <p><strong>Etiology:</strong> Genetic predisposition, environmental factors (Western diet), dysregulated immune response to commensal bacteria, altered intestinal barrier function, possible autoimmune component.</p>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Pathophysiology</h3>
+                    <p>UC involves an aberrant immune response leading to chronic mucosal inflammation. The inflammation is limited to the mucosa and submucosa, with continuous involvement from the rectum extending proximally.</p>
+                    
+                    <div class="pathophysiology-flow">
+                        <img src="ulcerative-colitis-flowchart.png" alt="Flowchart: Genetic susceptibility + Environmental triggers → Disruption of epithelial barrier → Inappropriate immune response → T cell activation → Inflammatory cytokines → Mucosal inflammation and ulceration">
+                    </div>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Signs and Symptoms</h3>
+                    <table>
+                        <tr>
+                            <th>Severity</th>
+                            <th>Clinical Manifestations</th>
+                        </tr>
+                        <tr>
+                            <td>Mild</td>
+                            <td>
+                                • Rectal bleeding<br>
+                                • Diarrhea (≤ 4 stools/day)<br>
+                                • Mild abdominal discomfort<br>
+                                • Urgency and tenesmus
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Moderate-Severe</td>
+                            <td>
+                                • Frequent bloody diarrhea (> 4 stools/day)<br>
+                                • Abdominal pain<br>
+                                • Fever, tachycardia<br>
+                                • Anemia, weight loss
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Extraintestinal</td>
+                            <td>
+                                • Arthritis/arthralgia<br>
+                                • Primary sclerosing cholangitis<br>
+                                • Skin lesions (erythema nodosum)<br>
+                                • Eye inflammation
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Diagnostic Tests and Procedures</h3>
+                    <ul>
+                        <li><strong>Laboratory:</strong> CBC, ESR/CRP, albumin, fecal calprotectin, stool cultures</li>
+                        <li><strong>Endoscopy:</strong> Sigmoidoscopy/colonoscopy (continuous inflammation, friable mucosa)</li>
+                        <li><strong>Imaging:</strong> Abdominal X-ray (toxic megacolon), CT scan (complications)</li>
+                        <li><strong>Histopathology:</strong> Crypt abscesses, goblet cell depletion, mucosal inflammation</li>
+                    </ul>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Medical and Surgical Management</h3>
+                    <p><strong>Medical:</strong> Induction and maintenance therapy with anti-inflammatory medications, immunosuppressives, biologics</p>
+                    <p><strong>Surgical:</strong> Total proctocolectomy with ileal pouch-anal anastomosis (IPAA), total proctocolectomy with end ileostomy</p>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Pharmacologic Management</h3>
+                    <table class="drug-table">
+                        <tr>
+                            <th>Drug Class</th>
+                            <th>Action</th>
+                            <th>Side Effects</th>
+                            <th>Nursing Responsibilities</th>
+                        </tr>
+                        <tr>
+                            <td><strong>5-Aminosalicylates</strong></td>
+                            <td>Anti-inflammatory action in colonic mucosa</td>
+                            <td>Headache, nausea, rare nephrotoxicity</td>
+                            <td>Monitor renal function; ensure dosing adherence</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Corticosteroids</strong></td>
+                            <td>Suppress mucosal inflammation</td>
+                            <td>Cushingoid features, glucose intolerance</td>
+                            <td>Monitor glucose/BP; morning administration</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Biologics</strong></td>
+                            <td>Target specific inflammatory pathways</td>
+                            <td>Infection risk, infusion reactions</td>
+                            <td>TB screening; infection monitoring; infusion protocols</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Nursing Care Plan</h3>
+                    <h4>Assessment</h4>
+                    <ul>
+                        <li>Bowel movements (frequency, consistency, blood content)</li>
+                        <li>Vital signs for fever, tachycardia, hypotension</li>
+                        <li>Hydration and nutritional status</li>
+                        <li>Abdominal distension (toxic megacolon risk)</li>
+                    </ul>
+                    
+                    <h4>Nursing Diagnoses</h4>
+                    <div class="nursing-dx">
+                        <p>1. Diarrhea related to inflammatory process</p>
+                        <p>2. Risk for deficient fluid volume related to frequent diarrhea</p>
+                        <p>3. Fatigue related to inflammatory process and anemia</p>
+                    </div>
+                </div>
+                
+                <div class="no-page-break">
+                    <h4>Nursing Interventions with Rationale</h4>
+                    <div class="interventions">
+                        <div class="intervention-item">
+                            <div class="intervention-action">1. Monitor bowel movements and fluid status.</div>
+                            <div class="intervention-rationale">Evaluates disease activity and prevents dehydration.</div>
+                        </div>
+                        <div class="intervention-item">
+                            <div class="intervention-action">2. Administer prescribed medications properly.</div>
+                            <div class="intervention-rationale">Ensures therapeutic effect and minimizes side effects.</div>
+                        </div>
+                        <div class="intervention-item">
+                            <div class="intervention-action">3. Monitor for toxic megacolon (abdominal distension, decreased bowel sounds).</div>
+                            <div class="intervention-rationale">Early identification of life-threatening complication.</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Health Education</h3>
+                    <ul>
+                        <li>Medication adherence even during remission</li>
+                        <li>Signs of exacerbation requiring medical attention</li>
+                        <li>Dietary considerations during flares</li>
+                        <li>Importance of colorectal cancer surveillance</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <p><strong>Warning:</strong> Immediate medical attention needed for severe pain, high fever, profuse bleeding, or severe abdominal distension.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Appendicitis -->
+        <div id="appendicitis" class="content-section">
+            <div class="disorder-header">
+                <div class="disorder-title">
+                    <h2>APPENDICITIS</h2>
+                </div>
+                <div class="disorder-diagram">
+                    <img src="appendicitis-diagram.jpg" alt="Diagram of inflamed appendix with surrounding structures">
+                </div>
+            </div>
+            
+            <div class="content-container">
+                <div class="no-page-break">
+                    <h3>Definition and Etiology</h3>
+                    <p>Appendicitis is an acute inflammation of the vermiform appendix, a blind-ended tube connected to the cecum. It is one of the most common causes of acute abdominal pain requiring surgical intervention.</p>
+                    
+                    <p><strong>Etiology:</strong> The primary cause is obstruction of the appendiceal lumen, typically by a fecalith (hardened stool), lymphoid hyperplasia, or less commonly by foreign body, parasites, or tumor. Obstruction leads to increased intraluminal pressure, impaired blood flow, bacterial overgrowth, and inflammation.</p>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Pathophysiology</h3>
+                    <p>The pathophysiology of appendicitis follows a sequential process that can rapidly progress to perforation if untreated.</p>
+                    
+                    <div class="pathophysiology-flow">
+                        <img src="appendicitis-flowchart.png" alt="Flowchart: Luminal obstruction → Continued mucus secretion → Increased intraluminal pressure → Impaired venous drainage → Bacterial invasion → Transmural inflammation → Gangrene → Perforation">
+                    </div>
+                    
+                    <p>Initially, obstruction causes distension and visceral pain around the periumbilical region. As inflammation progresses to involve the parietal peritoneum, pain localizes to the right lower quadrant (McBurney's point). Without intervention, ischemia leads to gangrene and eventual perforation.</p>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Signs and Symptoms</h3>
+                    <table>
+                        <tr>
+                            <th>Timeline</th>
+                            <th>Clinical Manifestations</th>
+                        </tr>
+                        <tr>
+                            <td>Early</td>
+                            <td>
+                                • Periumbilical pain migrating to RLQ<br>
+                                • Anorexia (early and consistent symptom)<br>
+                                • Nausea and vomiting (follows onset of pain)<br>
+                                • Low-grade fever
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Progressive</td>
+                            <td>
+                                • Localized tenderness at McBurney's point<br>
+                                • Rebound tenderness, guarding<br>
+                                • Rovsing's sign (RLQ pain with LLQ palpation)<br>
+                                • Psoas and obturator signs (if retrocecal)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Perforation</td>
+                            <td>
+                                • Diffuse abdominal pain and rigidity<br>
+                                • High fever, tachycardia<br>
+                                • Hypotension (if septic)<br>
+                                • Absent bowel sounds
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Diagnostic Tests and Procedures</h3>
+                    <ul>
+                        <li><strong>Laboratory:</strong> WBC count (leukocytosis with neutrophilia), CRP, urinalysis</li>
+                        <li><strong>Imaging:</strong> Abdominal ultrasound, CT scan (higher sensitivity), MRI (for pregnant patients)</li>
+                        <li><strong>Clinical Scoring Systems:</strong> Alvarado score, Pediatric Appendicitis Score</li>
+                    </ul>
+                    
+                    <div class="clinical-box">
+                        <p><strong>Clinical Pearl:</strong> The classic triad of appendicitis includes right lower quadrant pain, fever, and leukocytosis. However, many patients do not present with this classic picture, especially the elderly, pregnant women, and children.</p>
+                    </div>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Medical and Surgical Management</h3>
+                    <h4>Surgical Management (Primary treatment)</h4>
+                    <ul>
+                        <li><strong>Appendectomy:</strong> Can be performed via laparoscopic or open approach</li>
+                        <li><strong>Timing:</strong> Emergent if perforation suspected; within 24 hours if uncomplicated</li>
+                    </ul>
+                    
+                    <h4>Medical Management</h4>
+                    <ul>
+                        <li><strong>Antibiotic Therapy:</strong> Preoperative antibiotics for all patients; extended course if perforation</li>
+                        <li><strong>Non-operative Management:</strong> Selected cases of uncomplicated appendicitis may be managed with antibiotics alone (controversial)</li>
+                        <li><strong>Supportive Care:</strong> IV fluids, pain management, NPO status until surgery</li>
+                    </ul>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Pharmacologic Management</h3>
+                    <table class="drug-table">
+                        <tr>
+                            <th>Drug Class</th>
+                            <th>Examples</th>
+                            <th>Nursing Considerations</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Antibiotics</strong></td>
+                            <td>Cefazolin + Metronidazole or Piperacillin-Tazobactam</td>
+                            <td>Administer before surgery; monitor for allergic reactions; complete full course if perforated</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Analgesics</strong></td>
+                            <td>Morphine, Hydromorphone, Acetaminophen</td>
+                            <td>Does not mask symptoms when diagnosis is established; monitor for respiratory depression and constipation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Antiemetics</strong></td>
+                            <td>Ondansetron, Metoclopramide</td>
+                            <td>Administer as needed for nausea/vomiting; monitor for extrapyramidal reactions with metoclopramide</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Nursing Care Plan</h3>
+                    <h4>Assessment</h4>
+                    <ul>
+                        <li>Abdominal assessment (location/quality/severity of pain, guarding, distension)</li>
+                        <li>Vital signs (fever, tachycardia, hypotension)</li>
+                        <li>Level of discomfort and pain control needs</li>
+                        <li>Signs of dehydration and fluid requirements</li>
+                    </ul>
+                    
+                    <h4>Nursing Diagnoses</h4>
+                    <div class="nursing-dx">
+                        <p>1. Acute Pain related to inflammatory process</p>
+                        <p>2. Risk for Infection related to potential perforation</p>
+                        <p>3. Deficient Fluid Volume related to decreased intake and inflammatory response</p>
+                    </div>
+                </div>
+                
+                <div class="no-page-break">
+                    <h4>Nursing Interventions with Rationale</h4>
+                    <div class="interventions">
+                        <div class="intervention-item">
+                            <div class="intervention-action">1. Maintain NPO status and IV fluid therapy.</div>
+                            <div class="intervention-rationale">Prepares patient for surgery and maintains hydration.</div>
+                        </div>
+                        <div class="intervention-item">
+                            <div class="intervention-action">2. Position patient in right side-lying or semi-Fowler's position.</div>
+                            <div class="intervention-rationale">Promotes comfort and localizes inflammatory process.</div>
+                        </div>
+                        <div class="intervention-item">
+                            <div class="intervention-action">3. Monitor vital signs, pain level, and abdominal assessment q2-4h.</div>
+                            <div class="intervention-rationale">Allows for early detection of perforation or worsening condition.</div>
+                        </div>
+                        <div class="intervention-item">
+                            <div class="intervention-action">4. Administer prescribed antibiotics and analgesics.</div>
+                            <div class="intervention-rationale">Controls infection and provides pain relief while awaiting surgery.</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Health Education</h3>
+                    <ul>
+                        <li>Importance of early medical attention for abdominal pain</li>
+                        <li>Understanding of appendicitis and its complications</li>
+                        <li>Postoperative care and activity restrictions</li>
+                        <li>Signs of infection or complications to report</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <p><strong>Warning:</strong> Sudden cessation of pain, increased abdominal distention, hypotension, or tachycardia may indicate appendiceal rupture requiring immediate intervention.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Peritonitis -->
+        <div id="peritonitis" class="content-section">
+            <div class="disorder-header">
+                <div class="disorder-title">
+                    <h2>PERITONITIS</h2>
+                </div>
+                <div class="disorder-diagram">
+                    <img src="peritonitis-infographic.png" alt="Diagram of inflamed peritoneum with diffuse inflammatory response">
+                </div>
+            </div>
+            
+            <div class="content-container">
+                <div class="no-page-break">
+                    <h3>Definition and Etiology</h3>
+                    <p>Peritonitis is inflammation of the peritoneum, the serous membrane lining the abdominal cavity and covering the visceral organs. It represents a severe condition that requires prompt diagnosis and treatment.</p>
+                    
+                    <h4>Types and Causes</h4>
+                    <ul>
+                        <li><strong>Primary Peritonitis:</strong> Spontaneous bacterial infection without evident source of contamination. Most commonly seen in patients with liver cirrhosis and ascites.</li>
+                        <li><strong>Secondary Peritonitis:</strong> Results from perforation or infection of intra-abdominal organs (perforated appendix, perforated ulcer, diverticulitis, trauma).</li>
+                        <li><strong>Tertiary Peritonitis:</strong> Persistent or recurrent infection despite adequate initial treatment, often involving resistant organisms.</li>
+                        <li><strong>Chemical Peritonitis:</strong> Caused by non-infectious irritants such as bile, pancreatic enzymes, or gynecologic conditions.</li>
+                    </ul>
+                </div>
+                
+                
+                    <h3>Pathophysiology</h3>
+                    
+                    
+                    <div class="pathophysiology-flow">
+                        <img src="peritonitis-flowchart.png" alt="Flowchart: Contaminant entry into peritoneal cavity → Activation of inflammatory mediators → Neutrophil recruitment → Increased capillary permeability → Exudative fluid accumulation → Cytokine release → Systemic inflammatory response → Potential septic shock">
+                    </div>
+                    
+                    <p>Initially, local defense mechanisms attempt to contain the infection through the formation of adhesions and abscesses. Without adequate intervention, the inflammatory process can become systemic, leading to sepsis, multiorgan dysfunction, and potentially death.</p>
+                
+                
+                <div class="no-page-break">
+                    <h3>Signs and Symptoms</h3>
+                    <table>
+                        <tr>
+                            <th>System</th>
+                            <th>Clinical Manifestations</th>
+                        </tr>
+                        <tr>
+                            <td>Abdominal</td>
+                            <td>
+                                • Severe, diffuse abdominal pain<br>
+                                • Abdominal rigidity and guarding<br>
+                                • Rebound tenderness<br>
+                                • Decreased or absent bowel sounds<br>
+                                • Abdominal distention
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Systemic</td>
+                            <td>
+                                • Fever, chills<br>
+                                • Tachycardia, hypotension<br>
+                                • Nausea and vomiting<br>
+                                • Tachypnea<br>
+                                • Oliguria
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Position</td>
+                            <td>
+                                • Immobility<br>
+                                • Knees drawn up to chest (fetal position)<br>
+                                • Shallow breathing to minimize abdominal movement
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Diagnostic Tests and Procedures</h3>
+                    <ul>
+                        <li><strong>Laboratory:</strong> CBC (leukocytosis), electrolytes, lactate, blood cultures, procalcitonin</li>
+                        <li><strong>Imaging:</strong> Abdominal X-ray (free air under diaphragm), CT scan (high sensitivity), ultrasound</li>
+                        <li><strong>Paracentesis:</strong> Ascitic fluid analysis (cell count, culture, protein, albumin)</li>
+                        <li><strong>Diagnostic Laparoscopy:</strong> For inconclusive imaging findings</li>
+                    </ul>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Medical and Surgical Management</h3>
+                    <h4>Medical Management</h4>
+                    <ul>
+                        <li><strong>Fluid Resuscitation:</strong> Aggressive IV fluid therapy</li>
+                        <li><strong>Antibiotic Therapy:</strong> Empiric broad-spectrum antibiotics, later tailored based on culture results</li>
+                        <li><strong>Hemodynamic Support:</strong> Vasopressors if needed for septic shock</li>
+                    </ul>
+                    
+                    <h4>Surgical Management</h4>
+                    <ul>
+                        <li><strong>Source Control:</strong> Surgical intervention to address underlying cause (repair perforation, resection of infected tissue)</li>
+                        <li><strong>Peritoneal Lavage:</strong> Irrigation of peritoneal cavity</li>
+                        <li><strong>Drainage:</strong> Placement of drains for ongoing collection</li>
+                        <li><strong>Open Abdomen:</strong> In severe cases, delayed closure may be necessary</li>
+                    </ul>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Pharmacologic Management</h3>
+                    <table class="drug-table">
+                        <tr>
+                            <th>Drug Class</th>
+                            <th>Examples</th>
+                            <th>Nursing Considerations</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Broad-spectrum Antibiotics</strong></td>
+                            <td>Piperacillin-Tazobactam, Meropenem, Ceftriaxone + Metronidazole</td>
+                            <td>Administer promptly; adjust based on culture results; monitor renal function; observe for C. difficile infection</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vasopressors</strong></td>
+                            <td>Norepinephrine, Vasopressin</td>
+                            <td>Administer via central line; monitor BP continuously; frequent assessment of peripheral perfusion</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Analgesics</strong></td>
+                            <td>Morphine, Hydromorphone, Fentanyl</td>
+                            <td>Titrate to effect; monitor for respiratory depression; may mask symptoms during evaluation</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="no-page-break">
+                    <h3>Nursing Care Plan</h3>
+                    <h4>Assessment</h4>
+                    <ul>
+                        <li>Frequent monitoring of vital signs, including temperature</li>
+                        <li>Abdominal assessment (distention, rigidity, bowel sounds)</li>
+                        <li>Pain assessment using standardized tool</li>
+                        <li>Fluid balance (intake, output, daily weights)</li>
+                        <li>Signs of septic shock (altered mental status, hypotension, tachycardia)</li>
+                    </ul>
+                    
+                    <h4>Nursing Diagnoses</h4>
+                    <div class="nursing-dx">
+                        <p>1. Acute Pain related to inflammatory process</p>
+                        <p>2. Risk for Deficient Fluid Volume related to third spacing and increased metabolic demands</p>
+                        <p>3. Risk for Ineffective Breathing Pattern related to abdominal distention</p>
+                        <p>4. Risk for Septic Shock related to systemic inflammatory response</p>
+                    </div>
+                </div>
+                
+                <div class="no-page-break">
+                    <h4>Nursing Interventions with Rationale</h4>
+                    <div class="interventions">
+                        <div class="intervention-item">
+                            <div class="intervention-action">1. Maintain NPO status and nasogastric tube if present.</div>
+                            <div class="intervention-rationale">Reduces gastrointestinal secretions and prevents aspiration.</div>
+                        </div>
+                        <div class="intervention-item">
+                            <div class="intervention-action">2. Position patient for maximum comfort, often semi-Fowler's.</div>
+                            <div class="intervention-rationale">Reduces tension on abdominal muscles and facilitates breathing.</div>
+                        </div>
+                        <div class="intervention-item">
+                            <div class="intervention-action">3. Monitor and document drain output, including character and amount.</div>
+                            <div class="intervention-rationale">Assesses effectiveness of drainage and identifies potential complications.</div>
+                        </div>
+                        <div class="intervention-item">
+                            <div class="intervention-action">4. Administer analgesics as prescribed and evaluate effectiveness.</div>
+                            <div class="intervention-rationale">Provides pain relief and improves respiratory effort.</div>
+                        </div>
+                        <div class="intervention-item">
+                            <div class="intervention-action">5. Implement wound care protocols for surgical incisions.</div>
+                            <div class="intervention-rationale">Prevents surgical site infection and promotes healing.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <p><strong>Warning:</strong> Worsening abdominal pain, increasing distention, sudden fever spike, or signs of shock require immediate physician notification.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pancreatitis -->
+<div id="pancreatitis" class="content-section">
+    <div class="disorder-header">
+        <div class="disorder-title">
+            <h2>PANCREATITIS</h2>
+        </div>
+        <div class="disorder-diagram">
+            <img src="pancreatitis-diagram.jpg" alt="Diagram of inflamed pancreas showing edema and necrosis">
+        </div>
+    </div>
+    
+    <div class="content-container">
+        <div class="no-page-break">
+            <h3>Definition and Etiology</h3>
+            <p>Pancreatitis is an inflammatory condition of the pancreas characterized by premature activation of pancreatic enzymes resulting in autodigestion of the gland.</p>
+            
+            <p><strong>Etiology:</strong> Common causes include gallstones (40%), alcohol abuse (35%), hypertriglyceridemia, medications, trauma, post-ERCP, autoimmune disorders, and genetic factors. Approximately 10% of cases are idiopathic.</p>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Pathophysiology</h3>
+            <p>Pancreatitis occurs when digestive enzymes are activated within the pancreas instead of the small intestine. This leads to autodigestion, inflammation, and potentially necrosis of pancreatic tissue.</p>
+            
+            <div class="pathophysiology-flow">
+                <img src="pancreatitis-flowchart.png" alt="Flowchart showing the pathophysiology of pancreatitis">
+            </div>
+            
+            <p>The inflammatory response triggers release of cytokines, leading to increased vascular permeability, edema, and potentially systemic inflammatory response syndrome (SIRS). In severe cases, this may progress to multi-organ failure.</p>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Signs and Symptoms</h3>
+            <ul>
+                <li><strong>Pain:</strong> Severe epigastric pain radiating to the back, often worse in supine position</li>
+                <li><strong>Nausea and vomiting:</strong> Present in 80% of cases</li>
+                <li><strong>Fever:</strong> Low-grade in mild cases, higher in severe cases</li>
+                <li><strong>Tachycardia:</strong> Due to pain, dehydration, or systemic response</li>
+                <li><strong>Abdominal distention and tenderness</strong></li>
+                <li><strong>Cullen's sign:</strong> Bluish discoloration around umbilicus (in severe cases)</li>
+                <li><strong>Grey Turner's sign:</strong> Bluish discoloration of the flanks (in severe cases)</li>
+                <li><strong>Jaundice:</strong> In cases of biliary obstruction</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Diagnostic Tests and Procedures</h3>
+            <ul>
+                <li><strong>Serum amylase and lipase:</strong> Elevated (lipase is more sensitive and specific)</li>
+                <li><strong>Complete blood count:</strong> Leukocytosis</li>
+                <li><strong>Liver function tests:</strong> May be elevated in biliary pancreatitis</li>
+                <li><strong>Calcium, glucose, and triglyceride levels</strong></li>
+                <li><strong>Arterial blood gases:</strong> To assess oxygenation</li>
+                <li><strong>Imaging studies:</strong>
+                    <ul>
+                        <li>Abdominal ultrasound: To evaluate for gallstones</li>
+                        <li>CT scan with contrast: Gold standard for diagnosis and severity assessment</li>
+                        <li>MRCP: For biliary and pancreatic duct evaluation</li>
+                        <li>ERCP: Diagnostic and therapeutic in selected cases</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Medical Management</h3>
+            <ul>
+                <li><strong>NPO (nothing by mouth) status:</strong> To rest the pancreas</li>
+                <li><strong>Fluid resuscitation:</strong> Aggressive IV fluids to maintain hemodynamic stability</li>
+                <li><strong>Pain management:</strong> Opioid analgesics</li>
+                <li><strong>Nutritional support:</strong> Enteral nutrition preferred over parenteral when possible</li>
+                <li><strong>Treatment of underlying cause:</strong> e.g., ERCP for gallstone removal</li>
+                <li><strong>Antibiotics:</strong> Only for suspected or confirmed infection</li>
+                <li><strong>Management of complications:</strong> Pseudocysts, necrosis, organ failure</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Pharmacologic Management</h3>
+            <table class="drug-table">
+                <tr>
+                    <th>Medication</th>
+                    <th>Action</th>
+                    <th>Side Effects</th>
+                    <th>Nursing Considerations</th>
+                </tr>
+                <tr>
+                    <td>Opioid analgesics (Morphine, Hydromorphone)</td>
+                    <td>Pain control</td>
+                    <td>Respiratory depression, nausea, constipation</td>
+                    <td>Monitor respiratory status, assess pain using standardized scale, prevent constipation</td>
+                </tr>
+                <tr>
+                    <td>Antibiotics (Imipenem, Meropenem)</td>
+                    <td>Treatment of infected pancreatic necrosis</td>
+                    <td>GI disturbances, allergic reactions, C. difficile infection</td>
+                    <td>Monitor for signs of allergic reaction, assess for superinfection</td>
+                </tr>
+                <tr>
+                    <td>Proton pump inhibitors (Pantoprazole)</td>
+                    <td>Reduce gastric acid secretion</td>
+                    <td>Headache, diarrhea, risk of C. difficile</td>
+                    <td>Administer before meals, monitor for GI bleeding</td>
+                </tr>
+                <tr>
+                    <td>Antiemetics (Ondansetron)</td>
+                    <td>Control nausea and vomiting</td>
+                    <td>Headache, constipation, QT prolongation</td>
+                    <td>Monitor ECG in high-risk patients, assess hydration status</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Nursing Care Plan</h3>
+            <h4>Assessment</h4>
+            <ul>
+                <li>Monitor vital signs, especially for signs of shock or SIRS</li>
+                <li>Assess pain character, location, intensity, and relieving/aggravating factors</li>
+                <li>Monitor fluid balance (intake, output, daily weights)</li>
+                <li>Assess respiratory status (oxygen saturation, respiratory effort)</li>
+                <li>Monitor laboratory values (amylase, lipase, electrolytes, BUN/Cr)</li>
+                <li>Assess for complications (pseudocysts, necrosis, organ dysfunction)</li>
+            </ul>
+            
+            <h4>Nursing Diagnoses</h4>
+            <div class="nursing-dx">
+                <p>Acute pain related to pancreatic inflammation and autodigestion</p>
+                <p>Risk for deficient fluid volume related to vomiting, decreased intake, and third-spacing</p>
+                <p>Imbalanced nutrition: less than body requirements related to NPO status and increased metabolic demands</p>
+                <p>Risk for ineffective breathing pattern related to abdominal pain or ARDS</p>
+            </div>
+            
+            <h4>Planning and Goals</h4>
+            <ul>
+                <li>Patient will report adequate pain control</li>
+                <li>Patient will maintain fluid and electrolyte balance</li>
+                <li>Patient will have optimal nutritional status</li>
+                <li>Patient will demonstrate understanding of disease process and prevention</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h4>Nursing Interventions</h4>
+            <div class="intervention-item">
+                <p class="intervention-action">Administer prescribed analgesics and evaluate effectiveness</p>
+                <p class="intervention-rationale">Adequate pain control improves respiratory effort and mobility while reducing stress response</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Maintain accurate I&O records and monitor for signs of dehydration or fluid overload</p>
+                <p class="intervention-rationale">Appropriate fluid management is crucial to prevent hypovolemic shock and renal insufficiency</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Position patient in semi-Fowler's position or with knees flexed</p>
+                <p class="intervention-rationale">Reduces tension on abdominal muscles and may decrease pain</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Provide frequent oral care while NPO</p>
+                <p class="intervention-rationale">Promotes comfort and prevents mucosal breakdown</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Monitor for signs of complications (increased pain, fever, hypotension)</p>
+                <p class="intervention-rationale">Early identification allows prompt intervention</p>
+            </div>
+            
+            <h4>Evaluation</h4>
+            <ul>
+                <li>Patient reports pain at acceptable level</li>
+                <li>Vital signs are within normal ranges</li>
+                <li>Fluid and electrolyte balances are maintained</li>
+                <li>Patient verbalizes understanding of condition and preventive measures</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Health Education and Prevention</h3>
+            <div class="patient-ed">
+                <p class="patient-ed-title">Patient Education Points</p>
+                <ul>
+                    <li>Avoid alcohol consumption, especially in those with history of pancreatitis</li>
+                    <li>Follow low-fat diet to reduce recurrence risk</li>
+                    <li>Recognize early warning signs requiring medical attention</li>
+                    <li>Maintain adequate hydration</li>
+                    <li>Adhere to follow-up appointments and imaging studies</li>
+                    <li>If gallstone-related, discuss cholecystectomy to prevent recurrence</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cholecystitis -->
+<div id="cholecystitis" class="content-section">
+    <div class="disorder-header">
+        <div class="disorder-title">
+            <h2>CHOLECYSTITIS</h2>
+        </div>
+        <div class="disorder-diagram">
+            <img src="cholecystitis-diagram.jpg" alt="Diagram showing inflamed gallbladder with stones">
+        </div>
+    </div>
+    
+    <div class="content-container">
+        <div class="no-page-break">
+            <h3>Definition and Etiology</h3>
+            <p>Cholecystitis is inflammation of the gallbladder, most commonly associated with gallstones (calculous cholecystitis), though it can occur without stones (acalculous cholecystitis).</p>
+            
+            <p><strong>Etiology:</strong> Approximately 90-95% of cases are caused by gallstone obstruction of the cystic duct. Risk factors include female gender, obesity, rapid weight loss, pregnancy, certain medications (oral contraceptives, estrogen), and genetic predisposition. Acalculous cholecystitis accounts for 5-10% of cases, occurring primarily in critically ill patients.</p>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Pathophysiology</h3>
+            <p>Cholecystitis typically begins with obstruction of the cystic duct, most commonly by gallstones. This leads to increased pressure within the gallbladder, resulting in diminished blood flow and lymphatic drainage.</p>
+            
+            <div class="pathophysiology-flow">
+                <img src="cholecystitis-flowchart.png" alt="Flowchart showing the pathophysiology of cholecystitis">
+            </div>
+            
+            <p>The inflammatory process involves chemical irritation from bile salts and bacterial invasion. As inflammation progresses, the gallbladder wall becomes edematous and ischemic, potentially leading to necrosis and perforation if left untreated.</p>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Signs and Symptoms</h3>
+            <ul>
+                <li><strong>Right upper quadrant pain:</strong> Severe, persistent, may radiate to right shoulder or back</li>
+                <li><strong>Murphy's sign:</strong> Pain with deep inspiration during RUQ palpation</li>
+                <li><strong>Fever and chills:</strong> Usually low-grade fever (38-38.5°C)</li>
+                <li><strong>Nausea and vomiting:</strong> Present in 50-80% of cases</li>
+                <li><strong>Anorexia:</strong> Loss of appetite, often preceding other symptoms</li>
+                <li><strong>Jaundice:</strong> In 20% of cases, suggests common bile duct obstruction</li>
+                <li><strong>Tachycardia:</strong> Associated with pain and inflammatory response</li>
+                <li><strong>Palpable gallbladder:</strong> In approximately 30% of cases</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Diagnostic Tests and Procedures</h3>
+            <ul>
+                <li><strong>Laboratory studies:</strong>
+                    <ul>
+                        <li>CBC: Leukocytosis (12,000-15,000/mm³)</li>
+                        <li>Liver function tests: Mild elevation of transaminases, bilirubin, alkaline phosphatase</li>
+                        <li>Amylase/lipase: May be elevated if pancreatic inflammation present</li>
+                        <li>C-reactive protein: Elevated in inflammatory process</li>
+                    </ul>
+                </li>
+                <li><strong>Imaging:</strong>
+                    <ul>
+                        <li>Ultrasound: First-line imaging, 95% sensitive for stones; shows wall thickening, pericholecystic fluid</li>
+                        <li>HIDA scan: Confirms cystic duct obstruction when ultrasound is equivocal</li>
+                        <li>CT scan: Alternative when ultrasound is inconclusive, better for complications</li>
+                        <li>MRI/MRCP: Superior for bile duct evaluation and complications</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Medical and Surgical Management</h3>
+            <ul>
+                <li><strong>Initial medical management:</strong>
+                    <ul>
+                        <li>NPO status</li>
+                        <li>IV fluid hydration</li>
+                        <li>Analgesia</li>
+                        <li>Antibiotic therapy</li>
+                        <li>Nasogastric tube if severe vomiting</li>
+                    </ul>
+                </li>
+                <li><strong>Surgical management:</strong>
+                    <ul>
+                        <li>Laparoscopic cholecystectomy: Gold standard treatment</li>
+                        <li>Open cholecystectomy: For complicated cases or when laparoscopic approach fails</li>
+                        <li>Percutaneous cholecystostomy: For high-risk surgical patients</li>
+                    </ul>
+                </li>
+                <li><strong>Timing of surgery:</strong> Early cholecystectomy (within 72 hours) preferred when possible</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Pharmacologic Management</h3>
+            <table class="drug-table">
+                <tr>
+                    <th>Medication</th>
+                    <th>Action</th>
+                    <th>Side Effects</th>
+                    <th>Nursing Considerations</th>
+                </tr>
+                <tr>
+                    <td>Antibiotics (Piperacillin-tazobactam, Ceftriaxone plus Metronidazole)</td>
+                    <td>Cover gram-negative and anaerobic organisms</td>
+                    <td>Allergic reactions, C. difficile infection, nephrotoxicity</td>
+                    <td>Monitor renal function, assess for superinfection, observe for allergic reactions</td>
+                </tr>
+                <tr>
+                    <td>Analgesics (Morphine, Hydromorphone)</td>
+                    <td>Pain control</td>
+                    <td>Respiratory depression, nausea, constipation</td>
+                    <td>Monitor respiratory status, implement opioid safety precautions</td>
+                </tr>
+                <tr>
+                    <td>Antiemetics (Ondansetron, Promethazine)</td>
+                    <td>Control nausea and vomiting</td>
+                    <td>Sedation, extrapyramidal symptoms, QT prolongation</td>
+                    <td>Monitor for side effects, particularly in elderly patients</td>
+                </tr>
+                <tr>
+                    <td>Ursodeoxycholic acid</td>
+                    <td>Dissolution of cholesterol gallstones (selected cases)</td>
+                    <td>Diarrhea, elevated liver enzymes</td>
+                    <td>Long-term therapy, monitor LFTs, limited effectiveness</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Nursing Care Plan</h3>
+            <h4>Assessment</h4>
+            <ul>
+                <li>Monitor vital signs, particularly for fever and tachycardia</li>
+                <li>Perform abdominal assessment: pain, tenderness, distention, Murphy's sign</li>
+                <li>Assess pain characteristics using standardized scale</li>
+                <li>Monitor I&O and hydration status</li>
+                <li>Evaluate laboratory values and imaging results</li>
+                <li>Assess for complications (perforation, peritonitis, sepsis)</li>
+            </ul>
+            
+            <h4>Nursing Diagnoses</h4>
+            <div class="nursing-dx">
+                <p>Acute pain related to inflammation and distention of gallbladder</p>
+                <p>Risk for infection related to bacterial proliferation in obstructed biliary system</p>
+                <p>Imbalanced nutrition: less than body requirements related to nausea, vomiting, and NPO status</p>
+                <p>Deficient knowledge related to disease process and postoperative care</p>
+            </div>
+            
+            <h4>Planning and Goals</h4>
+            <ul>
+                <li>Patient will report adequate pain control</li>
+                <li>Patient will remain free from complications</li>
+                <li>Patient will maintain adequate nutrition and hydration</li>
+                <li>Patient will demonstrate understanding of postoperative care</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h4>Nursing Interventions</h4>
+            <div class="intervention-item">
+                <p class="intervention-action">Administer prescribed analgesics and evaluate effectiveness</p>
+                <p class="intervention-rationale">Proper pain control improves patient comfort and prevents complications from shallow breathing</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Monitor for signs of complications (increasing pain, fever, peritoneal signs)</p>
+                <p class="intervention-rationale">Early detection allows prompt intervention for gallbladder perforation, peritonitis</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Maintain NPO status and administer IV fluids as ordered</p>
+                <p class="intervention-rationale">Reduces gallbladder stimulation and maintains hydration</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Position patient for comfort, usually semi-Fowler's with slight right-side elevation</p>
+                <p class="intervention-rationale">Reduces tension on abdominal muscles and may decrease pain</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Provide perioperative education and discharge planning</p>
+                <p class="intervention-rationale">Prepares patient for surgery and facilitates successful recovery</p>
+            </div>
+            
+            <h4>Evaluation</h4>
+            <ul>
+                <li>Patient reports pain controlled to acceptable level</li>
+                <li>No signs of complications develop</li>
+                <li>Patient demonstrates understanding of post-cholecystectomy care</li>
+                <li>Patient verbalizes dietary modifications and follow-up plan</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Health Education and Prevention</h3>
+            <div class="patient-ed">
+                <p class="patient-ed-title">Patient Education Points</p>
+                <ul>
+                    <li>Post-cholecystectomy dietary modifications: gradually reintroduce fats</li>
+                    <li>Wound care instructions after surgery</li>
+                    <li>Activity restrictions: avoid heavy lifting for 4-6 weeks</li>
+                    <li>Recognition of complications requiring medical attention</li>
+                    <li>Long-term dietary recommendations to prevent biliary symptoms</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cystitis -->
+<div id="cystitis" class="content-section">
+    <div class="disorder-header">
+        <div class="disorder-title">
+            <h2>CYSTITIS</h2>
+        </div>
+        <div class="disorder-diagram">
+            <img src="cystitis-diagram.jpg" alt="Diagram of inflamed bladder showing mucosal inflammation">
+        </div>
+    </div>
+    
+    <div class="content-container">
+        <div class="no-page-break">
+            <h3>Definition and Etiology</h3>
+            <p>Cystitis is an inflammation of the urinary bladder, most commonly caused by bacterial infection. It predominantly affects females due to anatomical differences, including a shorter urethra and proximity of the urethral opening to the vagina and anus.</p>
+            
+            <p><strong>Etiology:</strong> Primarily caused by bacterial invasion (80-90% E. coli), but can also result from chemical irritants, medications, radiation therapy, or underlying medical conditions. Risk factors include female gender, sexual activity, pregnancy, urinary catheterization, urinary tract abnormalities, and immunosuppression.</p>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Pathophysiology</h3>
+            <p>Cystitis typically begins with bacterial colonization of the periurethral area, followed by ascending infection through the urethra into the bladder. The bacteria then adhere to and invade the bladder mucosa, triggering an inflammatory response.</p>
+            
+            <div class="pathophysiology-flow">
+                <img src="cystitis-flowchart.png" alt="Flowchart showing the pathophysiology of cystitis">
+            </div>
+            
+            <p>The inflammatory process causes increased vascular permeability, mucosal edema, and neutrophil infiltration. This results in epithelial damage, mucosal ulceration, and potentially hemorrhage. The bladder's protective glycosaminoglycan (GAG) layer may become compromised, allowing bacterial adherence and invasion.</p>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Signs and Symptoms</h3>
+            <ul>
+                <li><strong>Dysuria:</strong> Burning or pain during urination (cardinal symptom)</li>
+                <li><strong>Urinary frequency:</strong> Voiding small amounts frequently</li>
+                <li><strong>Urgency:</strong> Sudden, intense need to urinate</li>
+                <li><strong>Suprapubic pain or pressure:</strong> Discomfort above pubic bone</li>
+                <li><strong>Hematuria:</strong> Blood in urine (gross or microscopic)</li>
+                <li><strong>Cloudy, malodorous urine:</strong> Due to presence of bacteria and WBCs</li>
+                <li><strong>Low-grade fever:</strong> Generally < 38°C (if present)</li>
+                <li><strong>Nocturia:</strong> Awakening at night to urinate</li>
+            </ul>
+            
+            <div class="clinical-box">
+                <p><strong>Clinical Note:</strong> The absence of fever, flank pain, or systemic symptoms helps differentiate uncomplicated cystitis from upper urinary tract infection (pyelonephritis).</p>
+            </div>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Diagnostic Tests and Procedures</h3>
+            <ul>
+                <li><strong>Urinalysis:</strong>
+                    <ul>
+                        <li>Pyuria (WBCs in urine)</li>
+                        <li>Hematuria (RBCs in urine)</li>
+                        <li>Positive leukocyte esterase and nitrites</li>
+                        <li>Increased protein</li>
+                    </ul>
+                </li>
+                <li><strong>Urine culture and sensitivity:</strong> Identifies causative organism and antibiotic sensitivity</li>
+                <li><strong>Complete blood count:</strong> May show elevated WBCs in complicated cases</li>
+                <li><strong>Imaging studies:</strong> Not routinely needed for uncomplicated cystitis
+                    <ul>
+                        <li>Ultrasound: For recurrent or complicated infections</li>
+                        <li>CT urogram: For suspected structural abnormalities</li>
+                        <li>Cystoscopy: For recurrent infections or suspected interstitial cystitis</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Medical Management</h3>
+            <ul>
+                <li><strong>Antibiotic therapy:</strong> First-line treatment for bacterial cystitis
+                    <ul>
+                        <li>Empiric therapy based on local resistance patterns</li>
+                        <li>Culture-directed therapy for complicated or recurrent cases</li>
+                    </ul>
+                </li>
+                <li><strong>Increased fluid intake:</strong> To dilute urine and increase voiding frequency</li>
+                <li><strong>Urinary analgesics:</strong> To relieve pain and discomfort</li>
+                <li><strong>Treatment of underlying causes:</strong> Removal of irritants, management of comorbidities</li>
+                <li><strong>Prophylactic antibiotics:</strong> For recurrent infections in select patients</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Pharmacologic Management</h3>
+            <table class="drug-table">
+                <tr>
+                    <th>Medication</th>
+                    <th>Action</th>
+                    <th>Side Effects</th>
+                    <th>Nursing Considerations</th>
+                </tr>
+                <tr>
+                    <td>Nitrofurantoin</td>
+                    <td>Bacteriostatic/bactericidal; interferes with bacterial cell wall synthesis</td>
+                    <td>GI upset, headache, pulmonary reactions, peripheral neuropathy</td>
+                    <td>Administer with food; contraindicated in late pregnancy and renal insufficiency; may cause orange-brown urine</td>
+                </tr>
+                <tr>
+                    <td>Trimethoprim-Sulfamethoxazole (TMP-SMX)</td>
+                    <td>Inhibits bacterial folate synthesis</td>
+                    <td>Rash, photosensitivity, bone marrow suppression, hyperkalemia</td>
+                    <td>Monitor for allergic reactions; contraindicated in pregnancy near term; avoid sun exposure</td>
+                </tr>
+                <tr>
+                    <td>Fosfomycin</td>
+                    <td>Inhibits bacterial cell wall synthesis</td>
+                    <td>Diarrhea, headache, nausea</td>
+                    <td>Single-dose treatment; dissolve in water before administration; do not take with meals</td>
+                </tr>
+                <tr>
+                    <td>Phenazopyridine</td>
+                    <td>Urinary analgesic; relieves pain, burning, urgency</td>
+                    <td>Orange-red discoloration of urine, GI upset, headache</td>
+                    <td>Short-term use only (2-3 days); may stain contact lenses; inform patient about urine discoloration</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Nursing Care Plan</h3>
+            <h4>Assessment</h4>
+            <ul>
+                <li>Assess urinary patterns: frequency, urgency, dysuria, nocturia</li>
+                <li>Evaluate characteristics of urine: color, odor, clarity, presence of blood</li>
+                <li>Assess suprapubic pain or discomfort</li>
+                <li>Monitor vital signs, particularly for fever</li>
+                <li>Assess for risk factors: sexual activity, catheterization, hygiene practices</li>
+                <li>Evaluate hydration status</li>
+            </ul>
+            
+            <h4>Nursing Diagnoses</h4>
+            <div class="nursing-dx">
+                <p>Acute pain related to inflammation of bladder mucosa</p>
+                <p>Impaired urinary elimination related to bladder inflammation and irritation</p>
+                <p>Risk for infection (spread to kidneys) related to ascending bacteria</p>
+                <p>Deficient knowledge related to prevention of recurrent UTIs</p>
+            </div>
+            
+            <h4>Planning and Goals</h4>
+            <ul>
+                <li>Patient will report relief of urinary symptoms</li>
+                <li>Patient will maintain adequate fluid intake</li>
+                <li>Patient will complete prescribed antibiotic course</li>
+                <li>Patient will verbalize understanding of preventive measures</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h4>Nursing Interventions</h4>
+            <div class="intervention-item">
+                <p class="intervention-action">Encourage increased fluid intake (2-3 L/day unless contraindicated)</p>
+                <p class="intervention-rationale">Dilutes urine, reduces irritation, and helps flush bacteria from the urinary tract</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Administer prescribed antibiotics and urinary analgesics as ordered</p>
+                <p class="intervention-rationale">Eliminates infection and provides symptom relief</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Teach proper perineal hygiene (wiping front to back)</p>
+                <p class="intervention-rationale">Reduces risk of introducing fecal bacteria into the urethra</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Encourage complete bladder emptying at regular intervals</p>
+                <p class="intervention-rationale">Prevents urinary stasis that promotes bacterial growth</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Apply warm compresses to suprapubic area as needed</p>
+                <p class="intervention-rationale">Provides comfort and relieves discomfort</p>
+            </div>
+            
+            <h4>Evaluation</h4>
+            <ul>
+                <li>Patient reports resolution of urinary symptoms</li>
+                <li>Urine becomes clear without malodor</li>
+                <li>Patient completes full course of antibiotics</li>
+                <li>Patient demonstrates knowledge of preventive measures</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Health Education and Prevention</h3>
+            <div class="patient-ed">
+                <p class="patient-ed-title">Patient Education Points</p>
+                <ul>
+                    <li>Hydration: Maintain adequate fluid intake (2-3 L/day)</li>
+                    <li>Hygiene: Proper wiping technique (front to back), avoid irritating feminine products</li>
+                    <li>Voiding habits: Urinate shortly after sexual intercourse, don't delay urination</li>
+                    <li>Diet: Consider cranberry products (modest preventive benefit), limit bladder irritants (caffeine, alcohol)</li>
+                    <li>Clothing: Wear cotton underwear, avoid tight-fitting pants</li>
+                    <li>Medication adherence: Complete entire antibiotic course even if symptoms resolve</li>
+                    <li>Warning signs: Recognize symptoms requiring medical attention (fever, flank pain, persistent symptoms)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Urolithiasis -->
+<div id="urolithiasis" class="content-section">
+    <div class="disorder-header">
+        <div class="disorder-title">
+            <h2>UROLITHIASIS</h2>
+        </div>
+        <div class="disorder-diagram">
+            <img src="urolithiasis-diagram.jpg" alt="Diagram showing kidney stones in various locations of the urinary tract">
+        </div>
+    </div>
+    
+    <div class="content-container">
+        <div class="no-page-break">
+            <h3>Definition and Etiology</h3>
+            <p>Urolithiasis refers to the formation of stones (calculi) within the urinary tract, most commonly in the kidneys (nephrolithiasis) or ureters (ureterolithiasis). It affects approximately 10% of the population during their lifetime, with males affected more frequently than females.</p>
+            
+            <p><strong>Etiology:</strong> Stone formation results from crystallization of minerals in urine due to supersaturation, insufficient inhibitors, or promoters of crystal formation. Major types include calcium stones (70-80%), struvite stones (10-15%), uric acid stones (5-10%), and cystine stones (1-2%). Risk factors include dehydration, diet high in animal protein or salt, family history, metabolic disorders, certain medications, and urinary tract abnormalities.</p>
+        </div>
+        
+        
+            <h3>Pathophysiology</h3>
+            <p>Urolithiasis occurs when urine becomes supersaturated with stone-forming substances, leading to crystal formation, growth, and aggregation. This process is influenced by urine volume, pH, concentration of stone constituents, and presence of inhibitors or promoters.</p>
+            
+            <div class="pathophysiology-flow">
+                <img src="urolithiasis-flowchart.png" alt="Flowchart showing the pathophysiology of urolithiasis">
+            </div>
+            
+            <p>Once formed, stones can remain in the kidney calyx or migrate into the ureter, causing obstruction, increased intrarenal pressure, and stimulation of pain receptors. The resulting inflammation and potential infection contribute to the clinical presentation. Stone composition varies based on underlying metabolic abnormalities and environmental factors.</p>
+        
+        
+        <div class="no-page-break">
+            <h3>Signs and Symptoms</h3>
+            <ul>
+                <li><strong>Renal colic:</strong> Severe, intermittent flank pain radiating to groin</li>
+                <li><strong>Nausea and vomiting:</strong> Common due to shared nerve innervation</li>
+                <li><strong>Hematuria:</strong> Microscopic or gross blood in urine (90% of cases)</li>
+                <li><strong>Urinary urgency and frequency:</strong> Particularly with distal ureteral stones</li>
+                <li><strong>Dysuria:</strong> Painful urination when stones approach the bladder</li>
+                <li><strong>Restlessness:</strong> Inability to find comfortable position</li>
+                <li><strong>Fever and chills:</strong> If complicated by infection (obstructive pyelonephritis)</li>
+                <li><strong>Abdominal distention:</strong> With severe obstructions</li>
+            </ul>
+            
+            <div class="clinical-box">
+                <p><strong>Clinical Note:</strong> Location of pain correlates with stone position: kidney/upper ureter (flank pain), middle ureter (lower abdominal pain), distal ureter (groin/genital pain with urinary symptoms).</p>
+            </div>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Diagnostic Tests and Procedures</h3>
+            <ul>
+                <li><strong>Urinalysis:</strong> Hematuria, pyuria, crystal identification, pH determination</li>
+                <li><strong>Blood tests:</strong> 
+                    <ul>
+                        <li>CBC: Elevated WBCs if infection present</li>
+                        <li>Comprehensive metabolic panel: Assess renal function, electrolytes</li>
+                        <li>Calcium, phosphorus, uric acid: Screen for metabolic abnormalities</li>
+                    </ul>
+                </li>
+                <li><strong>Imaging studies:</strong>
+                    <ul>
+                        <li>Non-contrast CT scan: Gold standard (95-97% sensitivity)</li>
+                        <li>Ultrasonography: First-line in pregnancy or pediatric cases</li>
+                        <li>KUB (kidney, ureter, bladder) X-ray: Limited sensitivity, useful for follow-up</li>
+                        <li>Intravenous pyelogram (IVP): Less commonly used now</li>
+                    </ul>
+                </li>
+                <li><strong>Stone analysis:</strong> Identifies composition for targeted prevention</li>
+                <li><strong>24-hour urine collection:</strong> Evaluates metabolic risk factors for recurrence</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Medical and Surgical Management</h3>
+            <ul>
+                <li><strong>Conservative management:</strong> For small stones (<6mm)
+                    <ul>
+                        <li>Pain management</li>
+                        <li>Hydration</li>
+                        <li>Medical expulsive therapy (alpha blockers)</li>
+                        <li>Strain urine to capture passed stones</li>
+                    </ul>
+                </li>
+                <li><strong>Surgical interventions:</strong>
+                    <ul>
+                        <li>Extracorporeal shock wave lithotripsy (ESWL): Non-invasive fragmentation</li>
+                        <li>Ureteroscopy with laser lithotripsy: For mid to distal ureteral stones</li>
+                        <li>Percutaneous nephrolithotomy (PCNL): For large or complex stones</li>
+                        <li>Open surgery: Rarely needed in modern practice</li>
+                    </ul>
+                </li>
+                <li><strong>Management of complications:</strong> Antibiotics for infection, drainage for severe obstruction</li>
+                <li><strong>Prevention strategies:</strong> Dietary modifications, medications based on stone type</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Pharmacologic Management</h3>
+            <table class="drug-table">
+                <tr>
+                    <th>Medication</th>
+                    <th>Action</th>
+                    <th>Side Effects</th>
+                    <th>Nursing Considerations</th>
+                </tr>
+                <tr>
+                    <td>NSAIDs (Ketorolac, Ibuprofen)</td>
+                    <td>Pain control, anti-inflammatory</td>
+                    <td>GI upset, renal impairment, bleeding risk</td>
+                    <td>Administer with food; monitor renal function; assess for bleeding</td>
+                </tr>
+                <tr>
+                    <td>Opioid analgesics (Morphine)</td>
+                    <td>Pain control for severe renal colic</td>
+                    <td>Respiratory depression, nausea, constipation</td>
+                    <td>Monitor respiratory status; use lowest effective dose; prevent constipation</td>
+                </tr>
+                <tr>
+                    <td>Alpha blockers (Tamsulosin)</td>
+                    <td>Relax ureteral smooth muscle to facilitate stone passage</td>
+                    <td>Orthostatic hypotension, dizziness, retrograde ejaculation</td>
+                    <td>Administer at bedtime; monitor blood pressure; warn about dizziness</td>
+                </tr>
+                <tr>
+                    <td>Potassium citrate</td>
+                    <td>Alkalinizes urine; prevents calcium and uric acid stones</td>
+                    <td>GI upset, hyperkalemia</td>
+                    <td>Administer with meals; monitor potassium levels; contraindicated in renal failure</td>
+                </tr>
+                <tr>
+                    <td>Thiazide diuretics (Hydrochlorothiazide)</td>
+                    <td>Reduce urinary calcium excretion in hypercalciuria</td>
+                    <td>Electrolyte imbalances, hypotension, gout</td>
+                    <td>Monitor electrolytes; assess for dehydration; encourage adequate hydration</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Nursing Care Plan</h3>
+            <h4>Assessment</h4>
+            <ul>
+                <li>Assess pain characteristics using standardized scale</li>
+                <li>Monitor vital signs, particularly for fever suggesting infection</li>
+                <li>Evaluate urinary output and characteristics</li>
+                <li>Assess for signs of urinary obstruction or infection</li>
+                <li>Monitor hydration status</li>
+                <li>Evaluate nausea and vomiting</li>
+            </ul>
+            
+            <h4>Nursing Diagnoses</h4>
+            <div class="nursing-dx">
+                <p>Acute pain related to tissue trauma and urinary tract obstruction</p>
+                <p>Risk for infection related to urinary stasis secondary to obstruction</p>
+                <p>Risk for deficient fluid volume related to nausea, vomiting, and decreased intake</p>
+                <p>Deficient knowledge related to prevention of recurrent stones</p>
+            </div>
+            
+            <h4>Planning and Goals</h4>
+            <ul>
+                <li>Patient will report adequate pain control</li>
+                <li>Patient will remain free from infection</li>
+                <li>Patient will maintain adequate hydration</li>
+                <li>Patient will verbalize understanding of stone prevention strategies</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h4>Nursing Interventions</h4>
+            <div class="intervention-item">
+                <p class="intervention-action">Administer prescribed analgesics and antiemetics promptly</p>
+                <p class="intervention-rationale">Renal colic is extremely painful and often accompanied by nausea/vomiting</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Encourage fluid intake (2-3 L/day unless contraindicated)</p>
+                <p class="intervention-rationale">Increases urine flow which may help flush out small stones</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Strain all urine and save any passed stones for analysis</p>
+                <p class="intervention-rationale">Stone composition guides prevention strategies</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Monitor for signs of infection (fever, chills, cloudy urine)</p>
+                <p class="intervention-rationale">Obstructing stones can lead to urinary stasis and infection</p>
+            </div>
+            
+            <div class="intervention-item">
+                <p class="intervention-action">Apply heat to flank area as appropriate</p>
+                <p class="intervention-rationale">Provides comfort and may help relax smooth muscle</p>
+            </div>
+            
+            <h4>Evaluation</h4>
+            <ul>
+                <li>Patient reports pain controlled to acceptable level</li>
+                <li>Patient maintains adequate hydration with clear urine output</li>
+                <li>Patient remains free from signs of infection</li>
+                <li>Patient demonstrates understanding of preventive measures</li>
+            </ul>
+        </div>
+        
+        <div class="no-page-break">
+            <h3>Health Education and Prevention</h3>
+            <div class="patient-ed">
+                <p class="patient-ed-title">Patient Education Points</p>
+                <ul>
+                    <li>Hydration: Maintain fluid intake of 2-3 L/day to produce at least 2 L of urine daily</li>
+                    <li>Dietary modifications based on stone type:
+                        <ul>
+                            <li>Calcium stones: Moderate calcium intake, limit sodium and oxalate-rich foods</li>
+                            <li>Uric acid stones: Limit purine-rich foods (red meat, seafood)</li>
+                            <li>Cystine stones: Low-sodium diet, limit animal protein</li>
+                        </ul>
+                    </li>
+                    <li>Medication adherence for prescribed preventive therapy</li>
+                    <li>Warning signs requiring medical attention: severe pain, fever, inability to urinate</li>
+                    <li>Importance of follow-up appointments and periodic imaging</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Summary and Conclusion -->
+<div id="summary" class="content-section">
+    <h2>SUMMARY AND CONCLUSION</h2>
+    <p>This comprehensive nursing guide has presented detailed information on common inflammatory disorders affecting various body systems. The manual has covered the pathophysiology, clinical manifestations, diagnostic approaches, and both medical and nursing management of these conditions.</p>
+    
+    <p>Key takeaways from this manual include:</p>
+    <ul>
+        <li>Inflammatory disorders share common pathophysiological processes but present with system-specific manifestations</li>
+        <li>Early recognition of signs and symptoms is crucial for prompt intervention</li>
+        <li>Nurses play vital roles in assessment, pain management, prevention of complications, and patient education</li>
+        <li>A holistic approach incorporating physiological, psychological, and educational interventions optimizes patient outcomes</li>
+        <li>Prevention strategies and health education are essential components of comprehensive care</li>
+    </ul>
+    
+    <p>The nursing profession occupies a unique position in the management of inflammatory disorders. As the healthcare providers with the most direct patient contact, nurses are instrumental in monitoring disease progression, administering treatments, preventing complications, and educating patients about their conditions. The knowledge contained in this manual provides a foundation for evidence-based nursing practice in the care of patients with inflammatory disorders.</p>
+    
+    <p>As healthcare continues to evolve, nurses must remain committed to ongoing education and the application of current research to practice. This manual serves as a starting point for developing expertise in the care of patients with inflammatory disorders, with the ultimate goal of improving patient outcomes and quality of life.</p>
+</div>
+
+<!-- References -->
+<div id="references" class="content-section">
+    <h2>REFERENCES</h2>
+    
+    <div class="reference-item">
+        American Urological Association. (2022). Medical management of kidney stones. https://www.auanet.org/guidelines/guidelines/kidney-stones-medical-mangement-guideline
+    </div>
+    
+    <div class="reference-item">
+        Butterworth, J. F., Mackey, D. C., & Wasnick, J. D. (2023). Morgan & Mikhail's clinical anesthesiology (7th ed.). McGraw-Hill Education.
+    </div>
+    
+    <div class="reference-item">
+        Doenges, M. E., Moorhouse, M. F., & Murr, A. C. (2024). Nursing diagnosis manual: Planning, individualizing, and documenting client care (16th ed.). F.A. Davis.
+    </div>
+    
+    <div class="reference-item">
+        Flores-Mireles, A. L., Walker, J. N., Caparon, M., & Hultgren, S. J. (2022). Urinary tract infections: Epidemiology, mechanisms of infection and treatment options. Nature Reviews Microbiology, 20(2), 73-85.
+    </div>
+    
+    <div class="reference-item">
+        Hinkle, J. L., & Cheever, K. H. (2024). Brunner & Suddarth's textbook of medical-surgical nursing (15th ed.). Wolters Kluwer.
+    </div>
+    
+    <div class="reference-item">
+        Lewis, S. L., Bucher, L., Heitkemper, M. M., & Harding, M. M. (2023). Medical-surgical nursing: Assessment and management of clinical problems (11th ed.). Elsevier.
+    </div>
+    
+    <div class="reference-item">
+        National Institute of Diabetes and Digestive and Kidney Diseases. (2023). Cystitis (bladder infection) in adults. https://www.niddk.nih.gov/health-information/urologic-diseases/cystitis-bladder-infection-adults
+    </div>
+    
+    <div class="reference-item">
+        Takada, T., Strasberg, S. M., Solomkin, J. S., Pitt, H. A., Gomi, H., Yoshida, M., Mayumi, T., Miura, F., Gouma, D. J., Garden, O. J., Büchler, M. W., Kiriyama, S., Yokoe, M., Kimura, Y., & Higuchi, R. (2023). Updated Tokyo Guidelines for the management of acute cholangitis and cholecystitis. Journal of Hepato-Biliary-Pancreatic Sciences, 30(1), 4-16.
+    </div>
+    
+    <div class="reference-item">
+        Urological Sciences Research Foundation. (2023). Prevention of kidney stones. https://kidneystones.uro.com/prevention
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Update the table of contents
+    updateTableOfContents();
+    
+    // Handle navigation buttons
+    document.querySelectorAll('.nav-button').forEach(button => {
+        button.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            if (targetId) {
+                document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+    
+    // Table of contents page numbers
+    function updateTableOfContents() {
+        const tocMap = {
+            "Introduction": "i",
+            "CROHN'S DISEASE": "1", 
+            "ULCERATIVE COLITIS": "5",
+            "APPENDICITIS": "9",
+            "PERITONITIS": "14",
+            "PANCREATITIS": "19",
+            "CHOLECYSTITIS": "24",
+            "CYSTITIS": "29",
+            "UROLITHIASIS": "34",
+            "SUMMARY AND CONCLUSION": "39",
+            "REFERENCES": "40"
+        };
+        
+        document.querySelectorAll('.toc-item').forEach(item => {
+            const tocText = item.querySelector('.toc-text');
+            const tocPage = item.querySelector('.toc-page');
+            
+            if (tocText && tocPage) {
+                const title = tocText.textContent.trim();
+                if (tocMap[title]) {
+                    tocPage.textContent = tocMap[title];
+                }
+            }
+        });
+    }
+});
+</script>
+<style>
+    /* Updated Pathophysiology Flow styling */
+.pathophysiology-flow {
+    width: 100%;
+    height: auto;
+    min-height: 250px; /* Increased from 150px */
+    max-height: 500px; /* Increased from 350px */
+    margin: 25px 0 30px 0; /* Increased margins for more space */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.pathophysiology-flow img {
+    max-width: 100%;
+    max-height: 480px; /* Increased from 340px */
+    object-fit: contain;
+    min-height: 230px; /* Added minimum height */
+}
+
+/* Additional print-specific adjustment */
+@media print {
+    .pathophysiology-flow {
+        max-height: 450px; /* Increased from previous value */
+        min-height: 230px;
+        margin: 20px 0 25px 0;
+    }
+    
+    .pathophysiology-flow img {
+        max-height: 430px; /* Increased for print */
+    }
+}
+</style>
+</body>
